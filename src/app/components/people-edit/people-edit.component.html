@@ -1,18 +1,27 @@
-<h2>Edit Employee</h2>
+<div class="page people-edit">
+  <div class="card people-card">
+    <div class="form-header">
+      <h2>Edit Employee</h2>
+      <a href="/people" class="link muted">View Table</a>
+    </div>
 
-<label>Name</label>
-<input [(ngModel)]="person.fullName" />
+    <div class="form-grid">
+      <label>Name</label>
+      <input [(ngModel)]="person.fullName" />
 
-<label>Phone</label>
-<input [(ngModel)]="person.phoneNumber" />
+      <label>Phone</label>
+      <input [(ngModel)]="person.phoneNumber" />
 
-<label>Working</label>
-<select [(ngModel)]="person.isEmployee">
-  <option [ngValue]="true">Yes</option>
-  <option [ngValue]="false">No</option>
-</select>
+      <label>Working</label>
+      <select [(ngModel)]="person.isEmployee">
+        <option [ngValue]="true">Yes</option>
+        <option [ngValue]="false">No</option>
+      </select>
+    </div>
 
-<br /><br />
-
-<button (click)="update()">Update</button>
-<button (click)="cancel()">Cancel</button>
+    <div class="form-actions">
+      <button class="btn btn-primary" (click)="update()">Update</button>
+      <button class="btn" style="background:transparent;color:#cbd5e1;margin-left:8px;" (click)="cancel()">Cancel</button>
+    </div>
+  </div>
+</div>

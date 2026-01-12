@@ -1,0 +1,27 @@
+:host { display:block; margin:18px 0; }
+
+.people-card {
+  background: linear-gradient(180deg, var(--card-dark), var(--card-dark-2));
+  color: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+}
+
+.form-header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.form-header h2 { margin:0; font-size:1.15rem; }
+
+.form-grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; align-items:center; }
+.form-grid label { font-weight:600; color: #d1d5db; }
+.form-grid input, .form-grid select {
+  background: #fff; color: #0f1720; padding:10px 12px; border-radius:8px; border:1px solid #e6e9ef; box-shadow: 0 6px 18px rgba(2,6,23,0.25); width:100%;
+}
+
+.form-actions { display:flex; justify-content:flex-end; margin-top:12px; }
+.btn-primary { background: linear-gradient(90deg, #16a34a, #059669); color:#fff; box-shadow: 0 10px 30px rgba(5,150,105,0.12); padding:10px 16px; border-radius:8px; font-weight:700; }
+.btn-primary:hover { transform: translateY(-3px); }
+
+@media (max-width:700px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-actions { justify-content: center; }
+}

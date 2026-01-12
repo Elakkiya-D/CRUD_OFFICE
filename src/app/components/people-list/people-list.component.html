@@ -1,27 +1,38 @@
-<h2>Employees</h2>
+<div class="page people-list">
+  <div class="list-header">
+    <h2>Employees</h2>
+    <div class="header-actions">
+      <button class="btn add-btn" (click)="goToAdd()">Add Employee</button>
+    </div>
+  </div>
 
-<button (click)="goToAdd()">Add Employee</button>
+  <p class="muted" *ngIf="loading">Loading...</p>
 
-<p *ngIf="loading">Loading...</p>
+  <div *ngIf="!loading && people.length > 0" class="table-wrap">
+    <table class="table" aria-label="Employees table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Working</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let person of people">
+          <td>{{ person.personID }}</td>
+          <td>{{ person.fullName }}</td>
+          <td>{{ person.phoneNumber }}</td>
+          <td>{{ person.isEmployee }}</td>
+          <td class="actions">
+            <button class="btn edit-btn" (click)="edit(person)">Edit</button>
+            <button class="btn delete-btn" (click)="delete(person.personID)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-<table *ngIf="!loading && people.length > 0" border="1">
-  <tr>
-    <th>ID</th>
-    <th>Name</th>
-    <th>Phone</th>
-    <th>Working</th>
-    <th>Actions</th>
-  </tr>
-
- <tr *ngFor="let person of people">
-  <td>{{ person.personID }}</td>
-  <td>{{ person.fullName }}</td>
-  <td>{{ person.phoneNumber }}</td>
-  <td>{{ person.isEmployee }}</td>
-  <td>
-    <button (click)="edit(person)">Edit</button>
-    <button (click)="delete(person.personID)">Delete</button>
-  </td>
-</tr>
-
-</table>
+  <p *ngIf="!loading && people.length == 0" class="no-data">No employees found.</p>
+</div>

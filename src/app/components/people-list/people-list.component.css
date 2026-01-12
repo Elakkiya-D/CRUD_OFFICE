@@ -1,39 +1,57 @@
-table {
+:host {
+  display: block;
+  margin: 18px 0;
+  padding: 18px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--card-dark), var(--card-dark-2));
+  box-shadow: 0 6px 22px rgba(2,6,23,0.6);
+  color: #fff;
+}
+
+.list-header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.list-header h2 { margin:0; font-size:1.15rem; color:#fff; }
+
+.header-actions { display:flex; gap:8px; align-items:center; }
+.header-actions .add-btn { background: linear-gradient(90deg, var(--primary), var(--accent)); box-shadow: 0 10px 30px rgba(0,0,0,0.28); }
+.header-actions .add-btn:hover { transform: translateY(-3px); }
+
+.table-wrap { margin-top: 16px; }
+
+/* Table as surface on dark card */
+table, .table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
 }
 
 th, td {
-  border: 1px solid #ccc;
-  padding: 8px;
-  text-align: center;
+  border-bottom: 1px solid #f1f3f5;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text);
 }
 
-th {
-  background: #f4f4f4;
-}
+tbody tr:nth-child(odd) { background: #fff; }
+tbody tr:nth-child(even) { background: #fbfdff; }
 
-.add-btn {
-  padding: 8px 12px;
-  background: teal;
-  color: white;
-  border: none;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
+.table thead th { background: #f7fafc; color: var(--muted); }
 
-.edit {
-  background: #4caf50;
-  color: white;
-  border: none;
-  padding: 5px 8px;
-  margin-right: 5px;
-}
+/* Action buttons inside table rows */
+table td .edit-btn { background: var(--success); }
+table td .delete-btn { background: var(--danger); margin-left:8px; }
 
-.delete {
-  background: #f44336;
-  color: white;
-  border: none;
-  padding: 5px 8px;
+table td .btn { padding: 8px 10px; border-radius:8px; color:#fff; font-weight:700 }
+
+.actions { display:flex; gap:8px; justify-content:flex-end; }
+.no-data { text-align: center; color: var(--muted); padding: 18px; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  :host { padding: 14px; }
+  .header-actions .add-btn { width: 100%; }
+  table, .table { font-size: 0.95rem; }
 }
