@@ -1,0 +1,18 @@
+<h2>Edit Employee</h2>
+
+<label>Name</label>
+<input [(ngModel)]="person.fullName" />
+
+<label>Phone</label>
+<input [(ngModel)]="person.phoneNumber" />
+
+<label>Working</label>
+<select [(ngModel)]="person.isEmployee">
+  <option [ngValue]="true">Yes</option>
+  <option [ngValue]="false">No</option>
+</select>
+
+<br /><br />
+
+<button (click)="update()">Update</button>
+<button (click)="cancel()">Cancel</button>

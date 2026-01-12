@@ -1,0 +1,27 @@
+<h2>Employees</h2>
+
+<button (click)="goToAdd()">Add Employee</button>
+
+<p *ngIf="loading">Loading...</p>
+
+<table *ngIf="!loading && people.length > 0" border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Working</th>
+    <th>Actions</th>
+  </tr>
+
+ <tr *ngFor="let person of people">
+  <td>{{ person.personID }}</td>
+  <td>{{ person.fullName }}</td>
+  <td>{{ person.phoneNumber }}</td>
+  <td>{{ person.isEmployee }}</td>
+  <td>
+    <button (click)="edit(person)">Edit</button>
+    <button (click)="delete(person.personID)">Delete</button>
+  </td>
+</tr>
+
+</table>
