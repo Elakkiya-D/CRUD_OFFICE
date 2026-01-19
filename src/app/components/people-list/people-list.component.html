@@ -1,4 +1,7 @@
 <div class="page people-list">
+  <div *ngIf="successMsg" class="success-message">
+    {{ successMsg }}
+  </div>
   <div class="list-header">
     <h2>Employees</h2>
     <div class="header-actions">

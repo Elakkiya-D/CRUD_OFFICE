@@ -8,11 +8,13 @@ import { PeopleService } from '../../services/people.service';
   selector: 'app-people-edit',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './people-edit.component.html'
+  templateUrl: './people-edit.component.html',
+  styleUrls: ['./people-edit.component.css']
 })
 export class PeopleEditComponent {
 
   person: any = {};
+  successMsg = '';
 
   constructor(
     private router: Router,
@@ -33,8 +35,11 @@ export class PeopleEditComponent {
     this.peopleService.update(this.person.personID, this.person)
       .subscribe({
         next: () => {
-          alert('Updated successfully');
-          this.router.navigate(['/people']);
+          this.successMsg = 'Updated Successfully!';
+          this.cdr.detectChanges();
+          setTimeout(() => {
+            this.router.navigate(['/people']);
+          }, 1500);
         },
         error: (err) => {
           console.error('Update Error:', err);

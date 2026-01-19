@@ -8,12 +8,14 @@ import { Person } from '../../models/person.model';
   selector: 'app-people-list',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './people-list.component.html'
+  templateUrl: './people-list.component.html',
+  styleUrls: ['./people-list.component.css']
 })
 export class PeopleListComponent implements OnInit {
 
   people: Person[] = [];
   loading = true;
+  successMsg = '';
 
   constructor(
     private service: PeopleService,
@@ -58,10 +60,14 @@ export class PeopleListComponent implements OnInit {
 
 
   delete(id: number): void {
-    if (!confirm('Delete employee?')) return;
-
     this.service.delete(id).subscribe(() => {
+      this.successMsg = 'Deleted Successfully!';
+      this.cdr.detectChanges();
       this.loadPeople();
+      setTimeout(() => {
+        this.successMsg = '';
+        this.cdr.detectChanges();
+      }, 3000);
     });
   }
 }

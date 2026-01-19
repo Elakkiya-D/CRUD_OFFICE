@@ -1,5 +1,8 @@
 <div class="page people-edit">
   <div class="card people-card">
+    <div *ngIf="successMsg" class="success-message">
+      {{ successMsg }}
+    </div>
     <div class="form-header">
       <h2>Update Employee</h2>
       <a href="/people" class="link-secondary">← View Table</a>
