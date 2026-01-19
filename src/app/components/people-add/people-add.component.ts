@@ -25,7 +25,6 @@ export class PeopleAddComponent {
       fullName: this.name,
       preferredName: this.name,
       logonName: 'NO',
-      isEmployee: this.working,
       phoneNumber: this.phone
     }).subscribe(() => {
       alert('Employee added');

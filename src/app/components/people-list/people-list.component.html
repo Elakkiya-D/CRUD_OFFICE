@@ -24,7 +24,7 @@
           <td>{{ person.personID }}</td>
           <td>{{ person.fullName }}</td>
           <td>{{ person.phoneNumber }}</td>
-          <td>{{ person.isEmployee }}</td>
+          <td>{{ person.isPermittedToLogon ? 'Yes' : 'No' }}</td>
           <td class="actions">
             <button class="btn edit-btn" (click)="edit(person)">Edit</button>
             <button class="btn delete-btn" (click)="delete(person.personID)">Delete</button>

@@ -1,27 +1,33 @@
 <div class="page people-edit">
   <div class="card people-card">
     <div class="form-header">
-      <h2>Edit Employee</h2>
-      <a href="/people" class="link muted">View Table</a>
+      <h2>Update Employee</h2>
+      <a href="/people" class="link-secondary">← View Table</a>
     </div>
 
-    <div class="form-grid">
-      <label>Name</label>
-      <input [(ngModel)]="person.fullName" />
+    <div class="form-fields">
+      <div class="field">
+        <label>Employee Name</label>
+        <input [(ngModel)]="person.fullName" placeholder="Enter full name" />
+      </div>
 
-      <label>Phone</label>
-      <input [(ngModel)]="person.phoneNumber" />
+      <div class="field">
+        <label>Phone Number</label>
+        <input [(ngModel)]="person.phoneNumber" placeholder="Enter phone number" />
+      </div>
 
-      <label>Working</label>
-      <select [(ngModel)]="person.isEmployee">
-        <option [ngValue]="true">Yes</option>
-        <option [ngValue]="false">No</option>
-      </select>
+      <div class="field">
+        <label>Working Status</label>
+        <select [(ngModel)]="person.isEmployee">
+          <option [ngValue]="true">Yes – Currently Working</option>
+          <option [ngValue]="false">No – Not Working</option>
+        </select>
+      </div>
     </div>
 
     <div class="form-actions">
-      <button class="btn btn-primary" (click)="update()">Update</button>
-      <button class="btn" style="background:transparent;color:#cbd5e1;margin-left:8px;" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" (click)="update()">Update Employee</button>
+      <button class="btn btn-outline" (click)="cancel()">Cancel</button>
     </div>
   </div>
 </div>

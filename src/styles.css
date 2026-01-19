@@ -1,62 +1,78 @@
-/* Global design tokens */
+/* Global design tokens – Blue Enterprise Palette */
 :root {
-  --bg: #F7FAFC;
+  --navy: #0F2854;
+  --primary: #1C4D8D;
+  --secondary: #4988C4;
+  --light: #BDE8F5;
   --surface: #FFFFFF;
-  --primary: #1565C0;
-  --accent: #00BFA6;
-  --muted: #6B7280;
-  --text: #0F1720;
-  --success: #10B981;
-  --danger: #EF4444;
-  --radius: 10px;
-  --shadow-sm: 0 1px 3px rgba(12,20,27,0.06);
-  --shadow-md: 0 6px 18px rgba(12,20,27,0.09);
-  --transition: 160ms cubic-bezier(.2,.8,.2,1);
+  --text: #0F2854;
+  --text-muted: #5a6f8a;
+  --success: #1C4D8D;
+  --danger: #dc3545;
+  --radius: 14px;
+  --shadow-sm: 0 2px 8px rgba(15,40,84,0.08);
+  --shadow-md: 0 8px 32px rgba(15,40,84,0.12);
+  --shadow-lg: 0 16px 48px rgba(15,40,84,0.18);
+  --transition: 220ms cubic-bezier(.4,0,.2,1);
 }
 
 /* Base */
 * { box-sizing: border-box; }
-html, body { height: 100%; }
+html, body { height: 100%; margin: 0; }
 body {
-  margin: 0;
   font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   font-size: 16px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--text);
-  background: linear-gradient(180deg, rgba(247,251,255,1) 0%, rgba(245,252,250,1) 60%);
-  position: relative;
-  overflow-x: hidden;
+  background: linear-gradient(165deg, #BDE8F5 0%, #4988C4 100%);
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-:root {
-  --card-dark: #0f1720; /* deep slate */
-  --card-dark-2: #121826;
-}
-
+/* Animated background accents */
 body::before {
   content: "";
   position: fixed;
-  left: -8%;
-  top: -12%;
-  width: 60vmax;
-  height: 60vmax;
-  background: radial-gradient(circle at 18% 22%, rgba(21,101,192,0.08), transparent 18%), radial-gradient(circle at 86% 82%, rgba(0,191,166,0.06), transparent 18%);
-  filter: blur(40px);
-  z-index: 0;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(28,77,141,0.15), transparent 45%),
+    radial-gradient(ellipse at 85% 95%, rgba(15,40,84,0.12), transparent 50%);
   pointer-events: none;
+  z-index: 0;
 }
 
-/* ensure content sits above decorative accents */
-.container { position: relative; z-index: 1; }
+/* Fixed Header */
+app-root > h1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 18px 32px;
+  background: linear-gradient(90deg, #0F2854, #1C4D8D);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 20px rgba(15,40,84,0.25);
+  z-index: 1000;
+}
 
-/* Layout */
+app-root > router-outlet + * {
+  display: block;
+  margin-top: 72px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Layout container */
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px;
-  animation: fadeUp 260ms var(--transition) both;
+  padding: 32px 24px;
+  position: relative;
+  z-index: 1;
 }
 
 .header {

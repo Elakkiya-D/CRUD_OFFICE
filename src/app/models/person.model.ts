@@ -3,6 +3,6 @@ export interface Person {
   fullName: string;
   preferredName: string;
   logonName: string;
-  isEmployee: boolean;
   phoneNumber: string;
+  isPermittedToLogon: boolean;
 }

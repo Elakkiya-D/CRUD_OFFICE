@@ -2,25 +2,31 @@
   <div class="card people-card">
     <div class="form-header">
       <h2>Add Employee</h2>
-      <a href="/people" class="link muted">View Table</a>
+      <a href="/people" class="link-secondary">← View Table</a>
     </div>
 
-    <div class="form-grid">
-      <label>Name</label>
-      <input [(ngModel)]="name" />
+    <div class="form-fields">
+      <div class="field">
+        <label>Employee Name</label>
+        <input [(ngModel)]="name" placeholder="Enter full name" />
+      </div>
 
-      <label>Phone</label>
-      <input [(ngModel)]="phone" />
+      <div class="field">
+        <label>Phone Number</label>
+        <input [(ngModel)]="phone" placeholder="Enter phone number" />
+      </div>
 
-      <label>Working</label>
-      <select [(ngModel)]="working">
-        <option [ngValue]="true">Yes</option>
-        <option [ngValue]="false">No</option>
-      </select>
+      <div class="field">
+        <label>Working Status</label>
+        <select [(ngModel)]="working">
+          <option [ngValue]="true">Yes – Currently Working</option>
+          <option [ngValue]="false">No – Not Working</option>
+        </select>
+      </div>
     </div>
 
     <div class="form-actions">
-      <button class="btn btn-accent" (click)="save()">Add Employee</button>
+      <button class="btn btn-primary" (click)="save()">Add Employee</button>
     </div>
   </div>
 </div>
