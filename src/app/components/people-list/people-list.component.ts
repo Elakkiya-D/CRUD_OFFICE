@@ -18,8 +18,8 @@ export class PeopleListComponent implements OnInit {
   constructor(
     private service: PeopleService,
     private router: Router,
-    private cdr: ChangeDetectorRef   // 👈 ADD THIS
-  ) {}
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     this.loadPeople();
@@ -35,11 +35,12 @@ export class PeopleListComponent implements OnInit {
         this.people = data;
         this.loading = false;
 
-        this.cdr.detectChanges(); // 👈 FORCE UI REFRESH
+        this.cdr.detectChanges();
       },
       error: err => {
         console.error(err);
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -47,11 +48,11 @@ export class PeopleListComponent implements OnInit {
   goToAdd(): void {
     this.router.navigate(['/people/add']);
   }
-edit(person: any) {
-  this.router.navigate(['/people/edit', person.personID], {
-    state: { person }
-  });
-}
+  edit(person: any) {
+    this.router.navigate(['/people/edit', person.personID], {
+      state: { person }
+    });
+  }
 
 
 

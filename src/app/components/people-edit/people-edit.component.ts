@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -16,7 +16,8 @@ export class PeopleEditComponent {
 
   constructor(
     private router: Router,
-    private peopleService: PeopleService
+    private peopleService: PeopleService,
+    private cdr: ChangeDetectorRef
   ) {
     const nav = history.state;
     if (!nav || !nav.person) {
@@ -27,10 +28,18 @@ export class PeopleEditComponent {
   }
 
   update() {
+    // Sync names like Add component does
+    this.person.preferredName = this.person.fullName;
     this.peopleService.update(this.person.personID, this.person)
-      .subscribe(() => {
-        alert('Updated successfully');
-        this.router.navigate(['/people']);
+      .subscribe({
+        next: () => {
+          alert('Updated successfully');
+          this.router.navigate(['/people']);
+        },
+        error: (err) => {
+          console.error('Update Error:', err);
+          alert('Failed to update employee.');
+        }
       });
   }
 
