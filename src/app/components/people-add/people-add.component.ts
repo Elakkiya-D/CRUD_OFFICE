@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { PeopleService } from '../../services/people.service';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './people-add.component.html'
 })
 export class PeopleAddComponent {
@@ -18,7 +18,7 @@ export class PeopleAddComponent {
   constructor(
     private service: PeopleService,
     private router: Router
-  ) {}
+  ) { }
 
   save() {
     this.service.add({
